@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LendPool — MetaMask i Sepolia</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.themePreference = 'auto';
+        root.dataset.bsTheme = prefersDark ? 'dark' : 'light';
+        root.dataset.accent = 'blue';
+
+        try {
+          const savedTheme = localStorage.getItem('lendpool-theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            root.dataset.themePreference = savedTheme;
+            root.dataset.bsTheme = savedTheme;
+          }
+          const accent = localStorage.getItem('lendpool-accent');
+          if (['blue', 'green', 'indigo'].includes(accent)) root.dataset.accent = accent;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

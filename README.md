@@ -18,13 +18,25 @@ LendPool je studentski projekt decentralizirane aplikacije za kratkoročne P2P p
 
 ## Tehnologije
 
-Opseg projekta i tehnologije su definirani. Implementacija je u pripremi.
+Opseg projekta i tehnologije su definirani. Trenutačno je dostupan lokalni prototip za provjeru MetaMaska i Sepolije.
 
 - **Pametni ugovor** — Solidity i OpenZeppelin Contracts
 - **Razvoj i testiranje ugovora** — Hardhat, Mocha i Chai
 - **Web-sučelje** — Vue 3, Vite i Bootstrap 5
 - **Veza s ugovorom i novčanikom** — ethers.js v6 i MetaMask
 - **Mrežna objava i verifikacija ugovora** — Sepolia i Etherscan
+
+## Lokalni prototip
+
+Potreban je Node.js 24.14.1 ili noviji iz serije 24 te preglednik s MetaMaskom.
+
+```sh
+cd prototype
+npm ci
+npm run dev
+```
+
+Otvori [127.0.0.1:5173](http://127.0.0.1:5173), klikni **Spoji MetaMask** i potvrdi račun u proširenju. Ako je odabrana druga mreža, klikni **Prebaci na Sepoliju** i potvrdi promjenu. Na Sepoliji možeš osvježiti saldo, poslati testni ETH uz potvrdu u MetaMasku ili podijeliti adresu i QR za primitak. Povijest učitava dolazne i odlazne transakcije računa, a slanja pokrenuta iz ovog preglednika označava kao **LendPool**. U zaglavlju možeš odabrati temu i boju naglaska. [Rezultati provjera](docs/DNEVNIK.md)
 
 ## English
 
@@ -46,10 +58,22 @@ LendPool is a student project for a decentralized application that enables short
 
 ### Technologies
 
-The project scope and technology stack have been defined. Implementation is in preparation.
+The project scope and technology stack have been defined. A local prototype is available for testing MetaMask and Sepolia.
 
 - **Smart contract** — Solidity and OpenZeppelin Contracts
 - **Contract development and testing** — Hardhat, Mocha, and Chai
 - **Web interface** — Vue 3, Vite, and Bootstrap 5
 - **Contract and wallet integration** — ethers.js v6 and MetaMask
 - **Deployment and contract verification** — Sepolia and Etherscan
+
+### Local prototype
+
+Use Node.js 24.14.1 or later in the 24.x series and a browser with MetaMask.
+
+```sh
+cd prototype
+npm ci
+npm run dev
+```
+
+Open [127.0.0.1:5173](http://127.0.0.1:5173), click **Spoji MetaMask** (Connect MetaMask), and approve the account in the extension. If another network is selected, click **Prebaci na Sepoliju** (Switch to Sepolia) and approve the change. On Sepolia, you can refresh the balance, send test ETH with MetaMask approval, or share your address or QR code to receive it. The history lists incoming and outgoing transactions, with a **LendPool** label for sends started in this browser. Choose the theme and accent color in the header. [Verification results](docs/DNEVNIK.md)
